@@ -1,0 +1,50 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+            <h2 class="mb-3">{{ action }} Question</h2>
+            <form method="POST">
+                <div class="mb-3">
+                    <label for="question" class="form-label">Question Text</label>
+                    <textarea class="form-control" id="question" name="question" rows="3" required>{{ question.question if question else '' }}</textarea>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="option_a" class="form-label">Option A</label>
+                        <input type="text" class="form-control" id="option_a" name="option_a" value="{{ question.option_a if question else '' }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="option_b" class="form-label">Option B</label>
+                        <input type="text" class="form-control" id="option_b" name="option_b" value="{{ question.option_b if question else '' }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="option_c" class="form-label">Option C</label>
+                        <input type="text" class="form-control" id="option_c" name="option_c" value="{{ question.option_c if question else '' }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="option_d" class="form-label">Option D</label>
+                        <input type="text" class="form-control" id="option_d" name="option_d" value="{{ question.option_d if question else '' }}" required>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <label for="correct_option" class="form-label">Correct Option</label>
+                    <select class="form-select" id="correct_option" name="correct_option" required>
+                        {% set selected = question.correct_option if question else '' %}
+                        <option value="" disabled {{ 'selected' if not selected }}>Choose correct answer</option>
+                        <option value="A" {{ 'selected' if selected == 'A' }}>A</option>
+                        <option value="B" {{ 'selected' if selected == 'B' }}>B</option>
+                        <option value="C" {{ 'selected' if selected == 'C' }}>C</option>
+                        <option value="D" {{ 'selected' if selected == 'D' }}>D</option>
+                    </select>
+                </div>
+                <div class="mt-4 d-flex gap-3">
+                    <button type="submit" class="btn btn-success">{{ action }} Question</button>
+                    <a href="{{ url_for('admin_questions') }}" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

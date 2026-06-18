@@ -1,0 +1,52 @@
+:root {
+    color-scheme: light;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #f5f7fb;
+    min-height: 100vh;
+}
+
+.hero-card,
+.info-card,
+.report-card,
+.dashboard-card,
+.question-block,
+.card {
+    border: none;
+}
+
+.hero-card {
+    background: linear-gradient(135deg, #ffffff 0%, #eef6ff 100%);
+}
+
+.question-block {
+    border: 1px solid rgba(13, 110, 253, 0.12);
+}
+
+.form-check-input:checked {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+.btn-primary,
+.btn-success,
+.btn-outline-primary,
+.btn-outline-success,
+.btn-outline-secondary {
+    border-radius: 50px;
+}
+
+footer {
+    background: #ffffff;
+}
+
+@media (max-width: 767px) {
+    .hero-card,
+    .info-card,
+    .report-card,
+    .dashboard-card {
+        border-radius: 24px;
+    }
+}

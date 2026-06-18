@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="hero-card p-4 rounded-4 shadow-sm bg-white">
+            <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
+                <div>
+                    <h1 class="display-6 mb-2">Welcome, {{ session.username }}!</h1>
+                    <p class="lead text-muted">Take a quick multiple-choice quiz and view your results instantly. Admin users can manage questions and review all quiz performance.</p>
+                </div>
+                <div>
+                    <a href="{{ url_for('quiz') }}" class="btn btn-lg btn-primary">Start Quiz</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4 g-3">
+            <div class="col-md-6">
+                <div class="info-card p-4 rounded-4 shadow-sm bg-white">
+                    <h5>Quiz Features</h5>
+                    <ul class="list-unstyled text-muted mb-0">
+                        <li>• Multiple-choice questions with radio buttons</li>
+                        <li>• Real-time score calculation</li>
+                        <li>• Review correct answers after submission</li>
+                        <li>• Responsive mobile-friendly layout</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="info-card p-4 rounded-4 shadow-sm bg-white">
+                    <h5>Admin Tools</h5>
+                    <ul class="list-unstyled text-muted mb-0">
+                        <li>• Add, edit, and remove questions</li>
+                        <li>• See all quiz results</li>
+                        <li>• Manage the quiz content easily</li>
+                    </ul>
+                    {% if session.is_admin %}
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-primary btn-sm mt-3">Go to Admin Dashboard</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

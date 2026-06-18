@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+            <div class="mb-4">
+                <h2>Admin Dashboard</h2>
+                <p class="text-muted">Manage questions and review quiz results from here.</p>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="dashboard-card p-4 rounded-4 bg-primary text-white shadow-sm">
+                        <h5>Total Questions</h5>
+                        <p class="display-6 mb-0">{{ question_count }}</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="dashboard-card p-4 rounded-4 bg-success text-white shadow-sm">
+                        <h5>Total Results</h5>
+                        <p class="display-6 mb-0">{{ result_count }}</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="dashboard-card p-4 rounded-4 bg-info text-white shadow-sm">
+                        <h5>Registered Users</h5>
+                        <p class="display-6 mb-0">{{ user_count }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-3 flex-wrap">
+                <a href="{{ url_for('admin_questions') }}" class="btn btn-outline-primary">Manage Questions</a>
+                <a href="{{ url_for('admin_add_question') }}" class="btn btn-outline-success">Add Question</a>
+                <a href="{{ url_for('admin_results') }}" class="btn btn-outline-secondary">View Results</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <div>
+                        <h3 class="mb-1">Quiz</h3>
+                        <p class="text-muted mb-0">Answer all questions and submit to see your score.</p>
+                    </div>
+                </div>
+                <form method="POST" action="{{ url_for('quiz') }}">
+                    {% for question in questions %}
+                        <div class="question-block p-4 mb-4 rounded-4 bg-light">
+                            <h5>Question {{ loop.index }}:</h5>
+                            <p class="mb-3">{{ question.question }}</p>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="question_{{ question.id }}" id="q{{ question.id }}a" value="A">
+                                        <label class="form-check-label" for="q{{ question.id }}a">A. {{ question.option_a }}</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="question_{{ question.id }}" id="q{{ question.id }}b" value="B">
+                                        <label class="form-check-label" for="q{{ question.id }}b">B. {{ question.option_b }}</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="question_{{ question.id }}" id="q{{ question.id }}c" value="C">
+                                        <label class="form-check-label" for="q{{ question.id }}c">C. {{ question.option_c }}</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="question_{{ question.id }}" id="q{{ question.id }}d" value="D">
+                                        <label class="form-check-label" for="q{{ question.id }}d">D. {{ question.option_d }}</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-success btn-lg">Submit Quiz</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
